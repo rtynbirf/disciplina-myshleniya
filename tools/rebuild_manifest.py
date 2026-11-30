@@ -41,9 +41,9 @@ def main() -> None:
                         "sha256": hashlib.sha256(data).hexdigest()})
     manifest = {
         "package": "DISCIPLINA_MYSHLENIYA",
-        "version": "0.6.0-prototype",
+        "version": "0.6.1-prototype",
         "created": "2026-11-30",
-        "purpose": "Local prototype: the thinking device translated into a finite automaton (DM-automaton v0.6.0) with a version-pinned scalar practice registry and append-only journal",
+        "purpose": "Local prototype: the thinking device translated into a finite automaton (DM-automaton v0.6.0) with a version-pinned scalar practice registry v0.5.1 (record statuses, honest date-check flags) and append-only journal",
         "manifest_scope": "All package files except MANIFEST.json and root SHA256SUMS.txt; generated caches, runtime databases, legacy archives and the CI directory excluded.",
         "file_count": len(entries),
         "files": entries,

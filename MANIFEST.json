@@ -1,6 +1,6 @@
 {
   "created": "2026-11-30",
-  "file_count": 92,
+  "file_count": 94,
   "files": [
     {
       "path": ".gitignore",
@@ -14,8 +14,8 @@
     },
     {
       "path": "PACKAGE_INDEX.md",
-      "sha256": "668e84da63ff4eeb70ddfc719ca554dd18f29f814a530bb98e9f83b35c42f4cc",
-      "size_bytes": 5057
+      "sha256": "d4bdd81be74c79854504272edf2b5c9b9acd41401d338c3d4db84f5910b0bb43",
+      "size_bytes": 5856
     },
     {
       "path": "README.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "a67c71218dd2f012870022ba136fb15a3b5284bb831b4a59d2d7d16c111138b2",
-      "size_bytes": 11128
+      "sha256": "3224bed4857a2048ecfcf8bb4b652becf8b96a3fa0b7eb954b708b19b85d27c1",
+      "size_bytes": 13993
     },
     {
       "path": "START_LINUX.sh",
@@ -39,8 +39,8 @@
     },
     {
       "path": "VERSION.json",
-      "sha256": "1949224fbb9c702f76f923db0f073c70f72812b5d38ec39a7d85b080d20b342a",
-      "size_bytes": 532
+      "sha256": "8ef054b2447e43fb88c2a66c08f62ec7e8bed341b9e41f5b2f9f487f06a490a5",
+      "size_bytes": 594
     },
     {
       "path": "banner.svg",
@@ -211,6 +211,11 @@
       "path": "docs/19_КОНЕЧНЫЙ_АВТОМАТ.md",
       "sha256": "579d23b969c846ebfac507cf3d253a061ab53db47fc1832f6730fc7955b355c1",
       "size_bytes": 10209
+    },
+    {
+      "path": "docs/20_СКАЛЯРНЫЙ_КОНТУР_v0.5.1.md",
+      "sha256": "b00b723f34b43df0f179f6d7d7703b0730d8b1137447d760c53b98e0f46344df",
+      "size_bytes": 6651
     },
     {
       "path": "prototype/assets/app.js",
@@ -414,8 +419,8 @@
     },
     {
       "path": "tools/rebuild_manifest.py",
-      "sha256": "737fe07833d16f73ed83d40ec69f43b94457e8d054289b6c7c2d6d6ecb99a205",
-      "size_bytes": 2688
+      "sha256": "b62bb1b0e37f8376cc4cede41914a0b61cd39db2cca7c98e509c4d378d9695d6",
+      "size_bytes": 2738
     },
     {
       "path": "tools/render_scalar_registry.py",
@@ -458,6 +463,11 @@
       "size_bytes": 152901
     },
     {
+      "path": "visualization/SCALAR_REGISTRY_PID0_v0.5.1.html",
+      "sha256": "ef70acc1ee55f0ecddbd21ebfda7d0f4bd79e1d600c82320fee68a63cadeea89",
+      "size_bytes": 73293
+    },
+    {
       "path": "visualization/VISUALIZATION_METHOD_FORK_v0.1.md",
       "sha256": "b1d6dd464e9c1bae5f1719cd784f754b801a6794897d1079f26037691ebd89b9",
       "size_bytes": 5060
@@ -465,6 +475,6 @@
   ],
   "manifest_scope": "All package files except MANIFEST.json and root SHA256SUMS.txt; generated caches, runtime databases, legacy archives and the CI directory excluded.",
   "package": "DISCIPLINA_MYSHLENIYA",
-  "purpose": "Local prototype: the thinking device translated into a finite automaton (DM-automaton v0.6.0) with a version-pinned scalar practice registry and append-only journal",
-  "version": "0.6.0-prototype"
+  "purpose": "Local prototype: the thinking device translated into a finite automaton (DM-automaton v0.6.0) with a version-pinned scalar practice registry v0.5.1 (record statuses, honest date-check flags) and append-only journal",
+  "version": "0.6.1-prototype"
 }
