@@ -1,0 +1,67 @@
+test_blob_tamper (test_svidetel.T.test_blob_tamper) ... /tmp/tmp.8jGHdNlJit/nemoy/svidetel/test_svidetel.py:78: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpwv0d5mgs/h/store/e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'>
+  open(S._blob_path(e["sha"]), "wb").write(b"forged\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/tmp.8jGHdNlJit/nemoy/svidetel/svidetel.py:161: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpwv0d5mgs/h/store/e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'>
+  if not os.path.exists(p) or sha(open(p, "rb").read()) != e["sha"]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_chain_tamper (test_svidetel.T.test_chain_tamper) ... /tmp/tmp.8jGHdNlJit/nemoy/svidetel/svidetel.py:161: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpgpz6aqcb/h/store/e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'>
+  if not os.path.exists(p) or sha(open(p, "rb").read()) != e["sha"]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/tmp.8jGHdNlJit/nemoy/svidetel/test_svidetel.py:69: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpgpz6aqcb/h/ledger.jsonl' mode='r' encoding='utf-8'>
+  lines = open(lp, encoding="utf-8").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/tmp.8jGHdNlJit/nemoy/svidetel/test_svidetel.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpgpz6aqcb/h/ledger.jsonl' mode='w' encoding='utf-8'>
+  open(lp, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_confirm_refute (test_svidetel.T.test_confirm_refute) ... ok
+test_git_source (test_svidetel.T.test_git_source) ... ok
+test_no_witness (test_svidetel.T.test_no_witness) ... ok
+test_placeholder_and_reported (test_svidetel.T.test_placeholder_and_reported) ... ok
+test_same_snapshot_not_changed (test_svidetel.T.test_same_snapshot_not_changed) ... ok
+test_two_clocks (test_svidetel.T.test_two_clocks) ... /tmp/tmp.8jGHdNlJit/nemoy/svidetel/svidetel.py:88: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmplb16xz2s/h/store/e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'>
+  old = set(open(_blob_path(prev[-1]["sha"]), "rb").read().decode("utf-8", "replace").splitlines())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unclassified_change (test_svidetel.T.test_unclassified_change) ... /tmp/tmp.8jGHdNlJit/nemoy/svidetel/svidetel.py:88: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpb11abxhg/h/store/e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'>
+  old = set(open(_blob_path(prev[-1]["sha"]), "rb").read().decode("utf-8", "replace").splitlines())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.043s
+
+OK
+#2 A        TAMPERED              A: c contains forged
+                                  ↳ снимок #1 не совпадает со своим хешем
+#2 A        CONFIRMED             A: c contains alpha
+                                  ↳ «alpha» найдено · снимок #1 от 2026-01-01T00:00:00Z
+#2 A        CONFIRMED             A: c contains alpha
+                                  ↳ «alpha» найдено · снимок #1 от 2026-01-01T00:00:00Z
+#3 A        REFUTED               A: c contains gamma
+                                  ↳ «gamma» не найдено · снимок #1 от 2026-01-01T00:00:00Z
+#4 A        CONFIRMED             A: c lacks gamma
+                                  ↳ «gamma» не найдено · снимок #1 от 2026-01-01T00:00:00Z
+#5 A        CONFIRMED             A: c lines == 2
+                                  ↳ строк в снимке: 2 · снимок #1 от 2026-01-01T00:00:00Z
+#6 A        REFUTED               A: c lines >= 3
+                                  ↳ строк в снимке: 2 · снимок #1 от 2026-01-01T00:00:00Z
+#2 A        CONFIRMED             A: repo lines == 2
+                                  ↳ строк в снимке: 2 · снимок #1 от 2026-01-01T00:00:00Z
+#3 A        REFUTED               A: repo contains superseded
+                                  ↳ «superseded» не найдено · снимок #1 от 2026-01-01T00:00:00Z
+#1 A        NO_WITNESS            A: c contains alpha
+                                  ↳ свидетеля нет: снимков «c» не было
+#3 A        NO_WITNESS            A @2025-12-31: c contains alpha
+                                  ↳ свидетеля нет: снимков «c» до 2025-12-31 не было
+#2 A        REJECTED_PLACEHOLDER  A: Приговор: [адаптирую под данные]
+                                  ↳ в тексте заглушка: заявление без содержания не принимается
+#3 A        REPORTED              A: мне кажется, что носитель жив
+                                  ↳ не привязано к снимку: остаётся словом автора
+#3 A        CONFIRMED             A @2026-01-01: c lines == 2
+                                  ↳ строк в снимке: 2 · снимок #1 от 2026-01-01T00:00:00Z
+#4 B        CONFIRMED             B @2026-01-02: c lines == 3
+                                  ↳ строк в снимке: 3 · снимок #2 от 2026-01-02T00:00:00Z
+#5 B        REFUTED               B @2026-01-01: c lines == 3
+                                  ↳ строк в снимке: 2 · снимок #1 от 2026-01-01T00:00:00Z

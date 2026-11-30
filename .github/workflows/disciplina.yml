@@ -1,0 +1,41 @@
+name: дисциплина
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  stand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: закон прежде прогона (экспорт и сверка)
+        run: |
+          python tools/export_automaton_law.py
+          python - <<'PY'
+          import json, sys
+          law = json.load(open("data/automaton_delta.json"))
+          rep = law["report"]
+          assert rep["holes"] == 0, "таблица с дырами"
+          assert rep["cells"] == 120
+          assert rep["reachable_from_start"] == 10
+          assert rep["dead_states"] == []
+          print("LAW_OK 120 клеток, 0 дыр, 10/10 достижимо")
+          PY
+      - name: пломба манифеста (sha256sum -c)
+        run: |
+          python tools/rebuild_manifest.py > /dev/null
+          git diff --exit-code MANIFEST.json SHA256SUMS.txt || (echo "::error::манифест разошёлся с файлами"; exit 1)
+          sha256sum -c SHA256SUMS.txt --quiet && echo SUMS_OK
+      - name: испытания (67)
+        run: python -m unittest discover -s tests -v
+      - name: компиляция ядра
+        run: python -m compileall -q thinking_engine

@@ -1,0 +1,470 @@
+{
+  "created": "2026-11-30",
+  "file_count": 92,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "ebb1ff7af2f3479b1c95f83182324cffd4c6b6950ce724ab49e44264f08faa2a",
+      "size_bytes": 60
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "9de22c45e2fdc6bc654be5a37c81d7036a117cda2ff74efed3b3d6a8b75d998b",
+      "size_bytes": 3566
+    },
+    {
+      "path": "PACKAGE_INDEX.md",
+      "sha256": "668e84da63ff4eeb70ddfc719ca554dd18f29f814a530bb98e9f83b35c42f4cc",
+      "size_bytes": 5057
+    },
+    {
+      "path": "README.md",
+      "sha256": "238cdc32c772559ddd4b2c9dcd7f729280d24923af31af1e748bd0aff1b61422",
+      "size_bytes": 10853
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "a67c71218dd2f012870022ba136fb15a3b5284bb831b4a59d2d7d16c111138b2",
+      "size_bytes": 11128
+    },
+    {
+      "path": "START_LINUX.sh",
+      "sha256": "4be3fae160588122e7bca0f503d977cbd3804f2c9e6af571f5676afe5e2681b1",
+      "size_bytes": 108
+    },
+    {
+      "path": "START_WINDOWS.bat",
+      "sha256": "64866ba7f75c57656c29c02204e970f5c7909e03baccd4e7012e8708d21207ef",
+      "size_bytes": 181
+    },
+    {
+      "path": "VERSION.json",
+      "sha256": "1949224fbb9c702f76f923db0f073c70f72812b5d38ec39a7d85b080d20b342a",
+      "size_bytes": 532
+    },
+    {
+      "path": "banner.svg",
+      "sha256": "e8c3804a73d3097dc0d77eed95be9c49b2e0b72861e8a816722d29fb409da99a",
+      "size_bytes": 3965
+    },
+    {
+      "path": "data/automaton_delta.json",
+      "sha256": "b7887dc08d21305419078221f767064e2995af5a91391742d35440376b415277",
+      "size_bytes": 26918
+    },
+    {
+      "path": "data/context_schema.json",
+      "sha256": "cc6c59841425fe77240c92de1348a46a78c5d7afc58c96cf45e8697a4efbffe2",
+      "size_bytes": 1034
+    },
+    {
+      "path": "data/matrix_audit_v0.2.json",
+      "sha256": "e4eaab8c7169cc2e665b5b3f2016efdd670ba631faeb58df04140a26f9fa9f9b",
+      "size_bytes": 4362
+    },
+    {
+      "path": "data/ontology_axioms.json",
+      "sha256": "575b8b00bcc2e298612546644ec0560bd83c32b09bccef254232291f378c79e5",
+      "size_bytes": 1877
+    },
+    {
+      "path": "data/operator_basis_candidate.json",
+      "sha256": "fc4e369e78aae65c1907dfe6578e1b266d0493148582cf8b35dcbf9057ea443e",
+      "size_bytes": 12780
+    },
+    {
+      "path": "data/overlap_pairs_v021.json",
+      "sha256": "23b4c0e9c560896a3581231d57fe95e95f1752ce6f8f8ed9bdf919e690678d2b",
+      "size_bytes": 1229
+    },
+    {
+      "path": "data/practices90.json",
+      "sha256": "b7eece11a037eab09e202a19627909a98036d28111beb82df09246f43338013e",
+      "size_bytes": 294948
+    },
+    {
+      "path": "data/scalar_practices_v0.5.json",
+      "sha256": "183bebc8bf4c86c571b37b1dd95afc89396cd2cec862600681715f0080a88b3a",
+      "size_bytes": 64281
+    },
+    {
+      "path": "data/scientific_layers_15.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size_bytes": 3
+    },
+    {
+      "path": "data/v021_enrichment.json",
+      "sha256": "f1b0f9933ad02ba634dc3db7f455c405667766f8e58cd7a1c05f373e1359b1e4",
+      "size_bytes": 99993
+    },
+    {
+      "path": "demo/demo_factum.py",
+      "sha256": "20dec8ecc978aeb9a1344ac4154b59904c676fdc9f42f97f7c01e8af4ec1c2fc",
+      "size_bytes": 3332
+    },
+    {
+      "path": "demo/zamer4.py",
+      "sha256": "de19d796f4460ad3ecf02d551919f07acd5f840b7e6f9488d7683eb4506ebe1c",
+      "size_bytes": 1760
+    },
+    {
+      "path": "demo_seed.py",
+      "sha256": "4d74e249bead8dca370f9a6e7a3b5829be5c570e8772d14a96940955281610ec",
+      "size_bytes": 4871
+    },
+    {
+      "path": "docs/00_╨₧╨í╨¥╨₧╨Æ╨É╨¥╨ÿ╨».md",
+      "sha256": "e9fb42c1c2e7e4f48fce6c349c7cff3ae0d7ac5f640f1326fad6bd04c2756be7",
+      "size_bytes": 7894
+    },
+    {
+      "path": "docs/01_╨ó╨ù.md",
+      "sha256": "28bdb02fd0c7f1ebd7bafac3ad69b3c53d02c6b9bff88edded8aebfdae0a8584",
+      "size_bytes": 11593
+    },
+    {
+      "path": "docs/02_╨É╨á╨Ñ╨ÿ╨ó╨ò╨Ü╨ó╨ú╨á╨É.md",
+      "sha256": "e883b62fbb38344de284da3bf8958343e827dde5e0470a6e1e3bd04e81d344cc",
+      "size_bytes": 6602
+    },
+    {
+      "path": "docs/03_╨£╨₧╨ö╨ò╨¢╨¼_╨ö╨É╨¥╨¥╨½╨Ñ.md",
+      "sha256": "27302ca55d29a599bbd87d67cd2da76632ec8aa73a3cfa55c1306b16087a3d3b",
+      "size_bytes": 6595
+    },
+    {
+      "path": "docs/04_╨₧╨¿╨ÿ╨æ╨Ü╨É_╨ÿ╨ù╨₧╨¢╨»╨ª╨ÿ╨ÿ.md",
+      "sha256": "10562d202d42f477fe478047f1f408fc90734308ce30b35ea2131f09d1fa5695",
+      "size_bytes": 7347
+    },
+    {
+      "path": "docs/05_╨í╨ó╨É╨ó╨ÿ╨í╨ó╨ÿ╨Ü╨É_╨ÿ_╨Æ╨½╨æ╨₧╨á╨Ü╨É.md",
+      "sha256": "9e066371d4c1ea6ea9e83b63ea4149fceb440b3e1b59da7227de5c0e1d740a4b",
+      "size_bytes": 9625
+    },
+    {
+      "path": "docs/06_╨ƒ╨¢╨É╨¥_╨ÿ╨í╨ƒ╨½╨ó╨É╨¥╨ÿ╨Ö.md",
+      "sha256": "4585d536040c69e4d7fe3742dba5f478494850c24acda3b796369c3ce9dd8179",
+      "size_bytes": 7464
+    },
+    {
+      "path": "docs/07_╨ö╨₧╨á╨₧╨û╨¥╨É╨»_╨Ü╨É╨á╨ó╨É.md",
+      "sha256": "fd8a57444d046ab3c87478a6622bc86d1aa1e6c10fabf86a8867992854b193ce",
+      "size_bytes": 5859
+    },
+    {
+      "path": "docs/08_╨Ü╨á╨ÿ╨ó╨ò╨á╨ÿ╨ÿ_╨ƒ╨á╨ÿ╨ü╨£╨Ü╨ÿ.md",
+      "sha256": "0b662e2d0e166e36dfa0118590060222c969438ca317d6a7906c91670d756b81",
+      "size_bytes": 3741
+    },
+    {
+      "path": "docs/09_╨í╨¢╨₧╨Æ╨É╨á╨¼.md",
+      "sha256": "a1c78bc48b882e6882503fab39577af5047128ec2b2dc05337652407783607d7",
+      "size_bytes": 4466
+    },
+    {
+      "path": "docs/10_╨á╨ò╨ò╨í╨ó╨á_╨á╨ÿ╨í╨Ü╨₧╨Æ.md",
+      "sha256": "dd1f05536940c21e0467f00818aeca969e3812b8c862c1b5f99f868333f1c883",
+      "size_bytes": 5660
+    },
+    {
+      "path": "docs/11_╨ƒ╨¢╨É╨¥_╨ƒ╨á╨₧╨Æ╨ò╨á╨Ü╨ÿ_╨₧╨ƒ╨ò╨á╨É╨ó╨₧╨á╨₧╨Æ.md",
+      "sha256": "79feac5ef52b9c780892741713357cee0ed96ba18ff51d01f8ab30826cdb0f68",
+      "size_bytes": 5124
+    },
+    {
+      "path": "docs/12_╨û╨ú╨á╨¥╨É╨¢_╨á╨ò╨¿╨ò╨¥╨ÿ╨Ö.md",
+      "sha256": "c8bb299bb6ba49b941c863a0d2f772f54897e73eab4a1bc940b221f637a46c2b",
+      "size_bytes": 3367
+    },
+    {
+      "path": "docs/13_╨á╨ú╨Ü╨₧╨Æ╨₧╨ö╨í╨ó╨Æ╨₧.md",
+      "sha256": "a960d115b845ac978156000c7bff23643ff1bb4daa41ad43d0a4bbc1809c29d2",
+      "size_bytes": 5874
+    },
+    {
+      "path": "docs/14_╨í╨Æ╨»╨ù╨¼_╨ó╨á╨ò╨æ╨₧╨Æ╨É╨¥╨ÿ╨Ö_╨ÿ_╨ó╨ò╨í╨ó╨₧╨Æ.md",
+      "sha256": "1a01fa95d614fba9495536a73b142eecdf84296cfeeb573b4a66fbdb8dc114e5",
+      "size_bytes": 2548
+    },
+    {
+      "path": "docs/15_╨ô╨á╨É╨ñ_╨É╨á╨Ñ╨ÿ╨ó╨ò╨Ü╨ó╨ú╨á╨½.mmd",
+      "sha256": "6d08c6b55cb927354baeb4fdc90256ba3bac9e2af64c04f0ee71958765a90c25",
+      "size_bytes": 2468
+    },
+    {
+      "path": "docs/16_╨í╨ÿ╨¥╨ó╨ò╨ù_v0.4.md",
+      "sha256": "861c18c31000b80055a8c52bbb66fb9b6d13e165fde3061f59c52a31ddea31ed",
+      "size_bytes": 6825
+    },
+    {
+      "path": "docs/17_СКАЛЯРНЫЙ_КОНТУР_v0.5.md",
+      "sha256": "309dfcbbd59a52fac3d2b18a414c8cf001bdeae762ed1572fbf34afdbfaf52e0",
+      "size_bytes": 22311
+    },
+    {
+      "path": "docs/18_ИСТОЧНИКИ_СКАЛЯРНОГО_КОНТУРА.md",
+      "sha256": "2eeaa9951b2baf6911f79368de3ba3cab274e1d85a0a4624a627c4b1da64be56",
+      "size_bytes": 8759
+    },
+    {
+      "path": "docs/19_КОНЕЧНЫЙ_АВТОМАТ.md",
+      "sha256": "579d23b969c846ebfac507cf3d253a061ab53db47fc1832f6730fc7955b355c1",
+      "size_bytes": 10209
+    },
+    {
+      "path": "prototype/assets/app.js",
+      "sha256": "7640b41580df1f5f384128341f3603593b9071daf1420aaf6e78ee392dcad26c",
+      "size_bytes": 20219
+    },
+    {
+      "path": "prototype/assets/device_ui.js",
+      "sha256": "b2afd527f748918a786f52065446e4b8db293cf62458a52b044fca5e18c947ae",
+      "size_bytes": 12228
+    },
+    {
+      "path": "prototype/assets/index.html",
+      "sha256": "83a743e6de477f8830ea8284297cf7dbe410075ec1e310af227f252b26897fbc",
+      "size_bytes": 31312
+    },
+    {
+      "path": "prototype/assets/style.css",
+      "sha256": "3ec52b2bc0975680f3939fa1a5ec9a3cf92c5be28ae7fb697e017ef176a16cde",
+      "size_bytes": 5423
+    },
+    {
+      "path": "reports/BASELINE_AUDIT.md",
+      "sha256": "220934eb7d1e738933c0add058d3da65626b94898a2bd719cff2c1b023652b3d",
+      "size_bytes": 3950
+    },
+    {
+      "path": "reports/BUILD_AND_TESTS.md",
+      "sha256": "e81b60bc9b221ec1c426deb0a9d719db398dafcb218c87a664c5d872f7a6c1ce",
+      "size_bytes": 4637
+    },
+    {
+      "path": "reports/DEMO_FACTUM_OUTPUT.txt",
+      "sha256": "3eddb260d8dd9ffb7a00051c64c5cae3ca7f9f9bd5b1ec1eb7659729936468ac",
+      "size_bytes": 1484
+    },
+    {
+      "path": "reports/MATRIX_COVERAGE.md",
+      "sha256": "6d484700e63f004937f3c050501f52d0f390c50453fe056766436bbb6a55fab9",
+      "size_bytes": 995
+    },
+    {
+      "path": "reports/SOURCE_INVENTORY.md",
+      "sha256": "58afd7d99f99f79211024ee6aa28eaca4451bfe2e56f7b16fb01448fecbd8da0",
+      "size_bytes": 2635
+    },
+    {
+      "path": "reports/TESTS_API_SMOKE.txt",
+      "sha256": "ccd12141bd7cac340cec2a1fe47d31669805917e1d8b2946126d11a687829e7f",
+      "size_bytes": 15
+    },
+    {
+      "path": "reports/TESTS_CURRENT_CORE.txt",
+      "sha256": "f2aad9407d634c8c43410736fa5e0d5020cd74927c5ea7ff6873ef44b1806fa0",
+      "size_bytes": 2351
+    },
+    {
+      "path": "reports/TESTS_DEMO_SEED.txt",
+      "sha256": "2cea268cda240bc1976646124445cba3dc573a73b0656b298e7a2db9d72482ef",
+      "size_bytes": 768
+    },
+    {
+      "path": "reports/TESTS_LEGACY_DEVICE.txt",
+      "sha256": "951a68881022fbd21a1a326380cac5c15c34b4546367e76d2a0695fca02e10b8",
+      "size_bytes": 52
+    },
+    {
+      "path": "reports/TESTS_LEGACY_ENGINE.txt",
+      "sha256": "60549da8886156d6e16798ad486b84ba6253d12b68f83f784486fd637f25a26b",
+      "size_bytes": 512
+    },
+    {
+      "path": "reports/TESTS_LEGACY_NEMOY.txt",
+      "sha256": "9dfd5087b8e5f0ecba3e7e0b6a8df23f096acaafb7244822c941493482930e1b",
+      "size_bytes": 5897
+    },
+    {
+      "path": "reports/TESTS_REMOTE_BIND_EXIT.txt",
+      "sha256": "3c8aa7e84efe2167b611e464d292199e7fe21d70d3b6d5318c2c5d91528bf264",
+      "size_bytes": 160
+    },
+    {
+      "path": "reports/TESTS_UI_JS.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "reports/TESTS_UI_STATIC.txt",
+      "sha256": "8787b39cfcf50e934e4e306476a27fa6f2db0782ed1c5dbb1aa6b7febf27c4b9",
+      "size_bytes": 102
+    },
+    {
+      "path": "reports/TESTS_v0.4_ALL.txt",
+      "sha256": "e3220ff046782074cb5cd202f6f784656d61ecab61a68fa8ad06f416208169e0",
+      "size_bytes": 3500
+    },
+    {
+      "path": "reports/TESTS_v0.4_SMOKE.txt",
+      "sha256": "ccd12141bd7cac340cec2a1fe47d31669805917e1d8b2946126d11a687829e7f",
+      "size_bytes": 15
+    },
+    {
+      "path": "reports/TESTS_v0.5.0.txt",
+      "sha256": "6d50b4970c8dc85597a6062857d05080cd912a7b3efe49ab155a6b2b80dd1698",
+      "size_bytes": 4926
+    },
+    {
+      "path": "reports/╨₧╨ƒ╨ò╨á╨É╨ó╨₧╨á╨¥╨½╨Ö_╨æ╨É╨ù╨ÿ╨í_╨Ü╨É╨¥╨ö╨ÿ╨ö╨É╨ó.md",
+      "sha256": "9db3c82640ef5eed4edfd36db2bea0da9f1bacd8c7c245bb509d4541700666e8",
+      "size_bytes": 2435
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "95ab7be0ac9af7785afa9c76e2d9de04fabdd9970884b6c2f3a1dd5c83d8f446",
+      "size_bytes": 82
+    },
+    {
+      "path": "run.py",
+      "sha256": "76ef3425bcc05ed43c33eeecb48730143796b70a0ff9970cae0d9bb7c6237a4b",
+      "size_bytes": 74
+    },
+    {
+      "path": "tests/smoke_api.py",
+      "sha256": "8317946be94ea2ac1cd02e566ab9c0b32b9003cfcc7271891a8a0822a20e3180",
+      "size_bytes": 5224
+    },
+    {
+      "path": "tests/test_automaton.py",
+      "sha256": "59884dd789844d95348344645b0f68c3da2837bf5a7914a2902b0da37228ef25",
+      "size_bytes": 18462
+    },
+    {
+      "path": "tests/test_device.py",
+      "sha256": "599823980918e8d6c0721ae378a5ca455ae2ad0464ba058c76defe1ff1354006",
+      "size_bytes": 7467
+    },
+    {
+      "path": "tests/test_scalar_measurements.py",
+      "sha256": "70d87965c521472c9c7e3254967f3c513da450683f4eafb5573ecbcd85047037",
+      "size_bytes": 7734
+    },
+    {
+      "path": "tests/test_system.py",
+      "sha256": "c0224b7367d7df039b472b1b50232bcf26889df2fd0b9a220ddb1d5d79a1dbff",
+      "size_bytes": 10015
+    },
+    {
+      "path": "thinking_engine/__init__.py",
+      "sha256": "9e00b41cb15b27523b97dbfe6687cb5c5a52ffdac05ab3a56aae0b3694b24708",
+      "size_bytes": 91
+    },
+    {
+      "path": "thinking_engine/automaton.py",
+      "sha256": "6f36b09e88c8bc9c0c22e02d6612111abcfc78bd74e237fdcdeaf63b8ae88ec5",
+      "size_bytes": 22174
+    },
+    {
+      "path": "thinking_engine/device.py",
+      "sha256": "7119adb30639276ca449f5f7cc25c9e1dedb6c8c5e75f4af6a245cbc9070658a",
+      "size_bytes": 19309
+    },
+    {
+      "path": "thinking_engine/matrix.py",
+      "sha256": "dea7f65dfc8ee0f50edf323e7d2141864e51e949bda213bec63bd9be0fc3bfbd",
+      "size_bytes": 1447
+    },
+    {
+      "path": "thinking_engine/model.py",
+      "sha256": "3291c6ac6917ab24bc311c1add10c0f3da99185a6f86a568f4ee76ae83babcf6",
+      "size_bytes": 29707
+    },
+    {
+      "path": "thinking_engine/pump.py",
+      "sha256": "1c9d3b7fbe9071106721bfd40b617092dcf798ce6d7d7b22e0424b7ae32be184",
+      "size_bytes": 2606
+    },
+    {
+      "path": "thinking_engine/scalars.py",
+      "sha256": "17dfe9f81d0bb93eddb70c76ce3977bd1b6d079e68bdb72347ffb1952bad99b2",
+      "size_bytes": 2995
+    },
+    {
+      "path": "thinking_engine/server.py",
+      "sha256": "8a4a6a5bb1d86c832a43a7e5317ec5d7269df825c7a1de0d6ed4b0afbf70ece5",
+      "size_bytes": 10091
+    },
+    {
+      "path": "thinking_engine/statistics.py",
+      "sha256": "9f5bf77ec6a6913d3deab6b31798a51f6ad78b35ae1784e266b03c31a4a7b1c4",
+      "size_bytes": 1991
+    },
+    {
+      "path": "thinking_engine/store.py",
+      "sha256": "552092710a1892da17f416ad4785bfa8f14358481d32ae355788de7becf1922a",
+      "size_bytes": 7372
+    },
+    {
+      "path": "tools/export_automaton_law.py",
+      "sha256": "016c6c1d813bc78de7172f6ecc9a7bc1a920da16d1ac6ddf96dc89f47f5c06b0",
+      "size_bytes": 1463
+    },
+    {
+      "path": "tools/rebuild_manifest.py",
+      "sha256": "737fe07833d16f73ed83d40ec69f43b94457e8d054289b6c7c2d6d6ecb99a205",
+      "size_bytes": 2688
+    },
+    {
+      "path": "tools/render_scalar_registry.py",
+      "sha256": "10e1247da0cd6fad9abd057ed5bc867359020c61bf276125aad754c0b8d90f96",
+      "size_bytes": 6350
+    },
+    {
+      "path": "verify.py",
+      "sha256": "b9c9d3864dc49b92898bdb75020072c38b5955df3fefa999b8a0774d1a8828a6",
+      "size_bytes": 260
+    },
+    {
+      "path": "visualization/DISCIPLINA_DINAMIKA_FORK_v0.1.html",
+      "sha256": "42e4a1feca112726d372276751221b5b8a5ee3341a16bc8204dbc7b870514d61",
+      "size_bytes": 27178
+    },
+    {
+      "path": "visualization/DISCIPLINA_DINAMIKA_FORK_v0.1.png",
+      "sha256": "af76b6ea3fcc70e8361eeddd48915f14c82832e68740a4adb1a0a2d039f6a08b",
+      "size_bytes": 112968
+    },
+    {
+      "path": "visualization/DISCIPLINA_DINAMIKA_FORK_v0.1.svg",
+      "sha256": "fd706f66d592fbe5f7dcc922ceb45b9052839105ba289dbf435066b1f4b10b9b",
+      "size_bytes": 8312
+    },
+    {
+      "path": "visualization/DISCIPLINA_DINAMIKA_FORK_v0.1_INTERACTIVE_PREVIEW.png",
+      "sha256": "de56becc9361841e3dfd18c32641896133a7bc07a96f3a02751135d4d5f39ce4",
+      "size_bytes": 281961
+    },
+    {
+      "path": "visualization/SCALAR_REGISTRY_PID0_v0.5.0.html",
+      "sha256": "d5f22bd211fcd4c165a1e57fa601d7bfbcd1e87cb7ed55d0fb4b2e0d14129400",
+      "size_bytes": 68406
+    },
+    {
+      "path": "visualization/SCALAR_REGISTRY_PID0_v0.5.0_PREVIEW.png",
+      "sha256": "558044e0d8168b55d9fa2beed50aa138e3d4752e8f19cd3b86985aae63982991",
+      "size_bytes": 152901
+    },
+    {
+      "path": "visualization/VISUALIZATION_METHOD_FORK_v0.1.md",
+      "sha256": "b1d6dd464e9c1bae5f1719cd784f754b801a6794897d1079f26037691ebd89b9",
+      "size_bytes": 5060
+    }
+  ],
+  "manifest_scope": "All package files except MANIFEST.json and root SHA256SUMS.txt; generated caches, runtime databases, legacy archives and the CI directory excluded.",
+  "package": "DISCIPLINA_MYSHLENIYA",
+  "purpose": "Local prototype: the thinking device translated into a finite automaton (DM-automaton v0.6.0) with a version-pinned scalar practice registry and append-only journal",
+  "version": "0.6.0-prototype"
+}

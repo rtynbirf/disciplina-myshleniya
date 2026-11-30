@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#145ca8"/></marker>
+ <marker id="arr-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#08766d"/></marker>
+ <marker id="arr-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#b76522"/></marker>
+ <marker id="arr-violet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#7250a1"/></marker>
+ <marker id="arr-both" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8Z" fill="#7250a1"/></marker>
+ <style>
+ .title{font:800 31px 'DejaVu Sans',sans-serif;fill:#17212b}.sub{font:15px 'DejaVu Sans',sans-serif;fill:#60717d}
+ .frame{fill:#fff;stroke:#9aadb8;stroke-width:2}.framehead{fill:#eaf0f3}.muted{font:700 12px 'DejaVu Sans Mono',monospace;fill:#60717d}
+ .axis{stroke:#b7c5ce;stroke-width:2}.tick{stroke:#b7c5ce;stroke-width:2}.time{font:700 15px 'DejaVu Sans Mono',monospace;fill:#60717d;text-anchor:middle}
+ .core{fill:#145ca8;stroke:#fff;stroke-width:7}.halo{fill:none;stroke:#145ca8;stroke-width:2;opacity:.3}.coretxt{font:800 16px 'DejaVu Sans Mono',monospace;fill:#fff;text-anchor:middle}.coresub{font:700 11px 'DejaVu Sans Mono',monospace;fill:#dcecff;text-anchor:middle}
+ .forklabel{font:800 17px 'DejaVu Sans Mono',monospace;fill:#08766d}.forknote{font:14px 'DejaVu Sans',sans-serif;fill:#60717d}
+ .pathA,.pathB,.pathX{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.pathA{stroke:#08766d}.pathB{stroke:#b76522}.pathX{stroke:#7250a1}
+ .dotA{fill:#08766d;stroke:#fff;stroke-width:4}.dotB{fill:#b76522;stroke:#fff;stroke-width:4}.dotX{fill:#7250a1;stroke:#fff;stroke-width:4}
+ .branchA{font:800 17px 'DejaVu Sans Mono',monospace;fill:#08766d}.branchB{font:800 17px 'DejaVu Sans Mono',monospace;fill:#b76522}.branchX{font:800 17px 'DejaVu Sans Mono',monospace;fill:#7250a1}
+ .event{font:800 14px 'DejaVu Sans Mono',monospace;fill:#263d4d}.eventnote{font:13px 'DejaVu Sans',sans-serif;fill:#60717d}
+ .interaction{fill:none;stroke:#7250a1;stroke-width:3;stroke-dasharray:10 8}.interactionText{font:800 15px 'DejaVu Sans Mono',monospace;fill:#7250a1}
+ .newform{fill:#efe8fa;stroke:#7250a1;stroke-width:4}.newformtxt{font:800 19px 'DejaVu Sans Mono',monospace;fill:#7250a1;text-anchor:middle}
+ .foothead{font:800 14px 'DejaVu Sans Mono',monospace}.foottxt{font:14px 'DejaVu Sans',sans-serif;fill:#405462}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="#f4f6f7"/>
+<text x="52" y="58" class="muted">ДИСЦИПЛИНА МЫШЛЕНИЯ · ДИНАМИЧЕСКАЯ ПРОЕКЦИЯ</text>
+<text x="52" y="103" class="title">ЕДИНЫЙ КОРЕНЬ → ДИНАМИКА РАЗВЕТВЛЕНИЯ</text>
+<text x="52" y="133" class="sub">PID1 остаётся неподвижной точкой; VERS = FORK — операция в процессе, не отдельный блок и не уровень.</text>
+<rect x="40" y="165" width="1520" height="770" rx="20" class="frame"/>
+<path d="M40 185 Q40 165 60 165 H1540 Q1560 165 1560 185 V225 H40Z" class="framehead"/>
+<text x="70" y="203" class="event">PID0 · БЫТИЕ — ВСЁ ПОЛЕ ПРОЦЕССА</text>
+<text x="1530" y="203" class="muted" text-anchor="end">ЕДИНСТВО · ОТНОШЕНИЯ · ИСТОРИЯ · ПРЕОБРАЗОВАНИЕ</text>
+<!-- Time axis -->
+<line x1="145" y1="278" x2="1480" y2="278" class="axis"/>
+<g><line x1="145" y1="270" x2="145" y2="288" class="tick"/><text x="145" y="260" class="time">t₀</text></g>
+<g><line x1="365" y1="270" x2="365" y2="288" class="tick"/><text x="365" y="260" class="time">t₁</text></g>
+<g><line x1="585" y1="270" x2="585" y2="288" class="tick"/><text x="585" y="260" class="time">t₂</text></g>
+<g><line x1="885" y1="270" x2="885" y2="288" class="tick"/><text x="885" y="260" class="time">t₃</text></g>
+<g><line x1="1165" y1="270" x2="1165" y2="288" class="tick"/><text x="1165" y="260" class="time">t₄</text></g>
+<g><line x1="1475" y1="270" x2="1475" y2="288" class="tick"/><text x="1475" y="260" class="time">t₅</text></g>
+<!-- Fixed root -->
+<circle cx="145" cy="555" r="78" class="halo"/><circle cx="145" cy="555" r="65" class="core"/>
+<text x="145" y="531" class="coretxt">PID1</text><text x="145" y="552" class="coresub">СОЗНАНИЕ</text><text x="145" y="570" class="coresub">UNI = 1</text>
+<text x="145" y="590" class="coresub">FIX</text>
+<text x="145" y="662" class="event" text-anchor="middle">ЕДИНСТВЕННЫЙ КОРЕНЬ</text><text x="145" y="684" class="eventnote" text-anchor="middle">НЕПОДВИЖНАЯ ТОЧКА</text>
+<!-- Fork operator is written along the outgoing transition, not a component -->
+<path d="M210 555 C270 555 300 555 365 555" fill="none" stroke="#145ca8" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="265" y="500" class="forklabel">VERS = FORK</text><text x="265" y="522" class="forknote">одна операция ветвления</text><text x="265" y="542" class="forknote">не отдельный элемент структуры</text>
+<!-- Alpha and beta continue independently after interaction -->
+<path d="M365 555 C455 555 470 390 585 370 C705 350 770 400 885 420 C990 440 1080 330 1190 350 C1320 365 1360 350 1450 350" class="pathA" marker-end="url(#arr-teal)"/>
+<path d="M365 555 C455 555 470 720 585 740 C705 760 770 710 885 690 C990 670 1080 780 1190 760 C1320 745 1360 760 1450 760" class="pathB" marker-end="url(#arr-orange)"/>
+<text x="520" y="340" class="branchA">ТРАЕКТОРИЯ α</text><text x="520" y="790" class="branchB">ТРАЕКТОРИЯ β</text>
+<circle cx="585" cy="370" r="10" class="dotA"/><circle cx="885" cy="420" r="10" class="dotA"/>
+<circle cx="585" cy="740" r="10" class="dotB"/><circle cx="885" cy="690" r="10" class="dotB"/>
+<text x="585" y="342" text-anchor="middle" class="eventnote">α₁</text><text x="885" y="392" text-anchor="middle" class="eventnote">α₂</text>
+<text x="585" y="772" text-anchor="middle" class="eventnote">β₁</text><text x="885" y="722" text-anchor="middle" class="eventnote">β₂</text>
+<!-- Interaction changes both trajectories but does not collapse them -->
+<path d="M885 440 C845 485 845 625 885 670" class="interaction" marker-start="url(#arr-both)" marker-end="url(#arr-both)"/>
+<text x="925" y="485" class="interactionText">α ↔ β</text><text x="925" y="507" class="eventnote">ВЗАИМОДЕЙСТВИЕ</text><text x="925" y="529" class="eventnote">обе траектории продолжаются</text>
+<!-- New form emerges from the relation as an additional trajectory; alpha and beta remain -->
+<circle cx="885" cy="555" r="8" fill="#fff" stroke="#7250a1" stroke-width="3"/>
+<path d="M895 555 C980 555 1040 555 1108 555" class="pathX" marker-end="url(#arr-violet)"/>
+<circle cx="1165" cy="555" r="48" class="newform"/><text x="1165" y="562" class="newformtxt">X</text>
+<text x="1165" y="630" class="branchX" text-anchor="middle">НОВАЯ ФОРМА</text><text x="1165" y="653" class="eventnote" text-anchor="middle">возникла во взаимодействии</text>
+<path d="M1213 555 C1290 555 1360 555 1480 555" class="pathX" marker-end="url(#arr-violet)"/>
+<text x="1370" y="515" class="branchX" text-anchor="middle">ПРОДОЛЖЕНИЕ</text><text x="1370" y="535" class="eventnote" text-anchor="middle">СТАНОВЛЕНИЯ X</text>
+<!-- bottom phase cards -->
+<line x1="70" y1="835" x2="1530" y2="835" stroke="#d6dfe4" stroke-width="2"/>
+<text x="75" y="872" class="foothead" fill="#145ca8">НЕИЗМЕННО</text><text x="75" y="898" class="foottxt">PID1 = UNI = 1 · один корень</text>
+<text x="550" y="872" class="foothead" fill="#08766d">ИЗМЕНЯЕТСЯ</text><text x="550" y="898" class="foottxt">Состояния · отношения · история · последствия · формы</text>
+<text x="1110" y="872" class="foothead" fill="#7250a1">ПРИНЦИП</text><text x="1110" y="898" class="foottxt">FORK — процесс, не блок</text>
+</svg>

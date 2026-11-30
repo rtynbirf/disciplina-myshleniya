@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дисциплина мышления — рабочий прототип</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">РАБОЧИЙ ПРОТОТИП · 0.5.0</div><h1>Дисциплина мышления</h1><p class="lead">Единое основание · развилки · контекст · происхождение · противоречия</p></div>
+  <div class="actions"><span id="integrity" class="status">Проверка…</span><a class="button secondary" href="/api/export.zip">Экспорт свидетельств</a></div>
+</header>
+<main>
+<section class="axiom panel">
+  <div class="axiom-node"><small>PID0</small><strong>БЫТИЕ</strong><span>условия и среда существования</span></div>
+  <div class="arrow">→</div>
+  <div class="axiom-node unique"><small>UNI = 1 · PID1</small><strong>СОЗНАНИЕ</strong><span>единственная неподвижная точка · Хозяин</span></div>
+  <div class="arrow">→</div>
+  <div class="axiom-node"><small>VERS = FORK</small><strong>РАЗВИЛКИ</strong><span>ветви становления из PID1</span></div>
+</section>
+<section class="principle panel">
+  <b>ЕДИНСТВО НЕ УНИЧТОЖАЕТ РАЗЛИЧИЯ.</b> Единство делает возможными отношения, в которых различия возникают, определяются и преобразуются.
+  <p>Ошибка изоляции — сквозной инвариант аудита: отделённый фрагмент нельзя принимать за самодостаточное целое после утраты определяющих его отношений, условий, преобразований и истории.</p>
+</section>
+<nav class="tabs">
+  <button class="tab active" data-tab="branches">Развилки</button>
+  <button class="tab" data-tab="claims">Утверждения и противоречия</button>
+  <button class="tab" data-tab="hypotheses">Гипотезы и испытания</button>
+  <button class="tab" data-tab="sources">Источники</button>
+  <button class="tab" data-tab="matrix">Матрица 90</button>
+  <button class="tab" data-tab="scalars">Скалярные практики PID0</button>
+  <button class="tab" data-tab="sampling">Статистический дизайн</button>
+  <button class="tab" data-tab="audit">Аудит контекста</button>
+  <button class="tab" data-tab="device">Устройство</button>
+  <button class="tab" data-tab="dynamics">Динамика развилок</button>
+</nav>
+<section id="tab-branches" class="tabpane active">
+  <div class="two-col">
+    <article class="panel">
+      <h2>Создать развилку</h2><p class="hint">Каждая ветвь должна иметь путь происхождения от единственной точки PID1.</p>
+      <form id="forkForm">
+        <label>Название<input name="name" required maxlength="160" placeholder="Например: причинная модель становления"></label>
+        <label>Описание<textarea name="description" rows="3" placeholder="Что исследует эта ветвь"></textarea></label>
+        <label>Родительская ветвь<select name="parent_id" id="forkParent"><option value="PID1">PID1 — единственная точка</option></select></label>
+        <button class="button" type="submit">Создать FORK</button>
+      </form>
+    </article>
+    <article class="panel">
+      <div class="row-head"><h2>Дерево развилок</h2><span id="forkCount" class="count">0</span></div>
+      <div id="branchList" class="list"></div>
+    </article>
+  </div>
+</section>
+<section id="tab-claims" class="tabpane">
+  <div class="two-col">
+    <article class="panel">
+      <h2>Зафиксировать утверждение</h2><p class="hint">Утверждение сохраняется вместе с контекстом. Неизвестное не заменяется догадкой.</p>
+      <form id="claimForm">
+        <label>Ветвь<select name="branch_id" id="claimBranch"><option value="PID1">PID1</option></select></label>
+        <label>Текст утверждения<textarea name="statement" rows="3" required placeholder="Что именно утверждается"></textarea></label>
+        <label>Тип<select name="kind"><option value="observation">Наблюдение</option><option value="measurement">Измерение</option><option value="hypothesis" selected>Гипотеза</option><option value="interpretation">Интерпретация</option><option value="inference">Вывод</option><option value="decision">Решение</option><option value="model">Модель</option><option value="other">Другое</option></select></label>
+        <div class="context-grid">
+          <label>Область / предмет<input name="scope" placeholder="Где относится утверждение"></label>
+          <label>Условия<input name="conditions" placeholder="При каких условиях"></label>
+          <label>Отношения<input name="relations" placeholder="С чем и как связано"></label>
+          <label>Преобразования<input name="transformations" placeholder="Какие изменения учитываются"></label>
+          <label>История<input name="history" placeholder="Предыстория / последовательность"></label>
+          <label>Масштаб<input name="scale" placeholder="Микро / макро / время / размер"></label>
+          <label>Измерение<input name="measurement" placeholder="Процедура, единицы, точность"></label>
+          <label>Граница применимости<input name="boundary" placeholder="Где утверждение действует"></label>
+        </div>
+        <button class="button" type="submit">Сохранить утверждение</button>
+      </form>
+    </article>
+    <article class="panel">
+      <h2>Связать противоречие</h2><p class="hint">Противоречащие позиции сохраняются обе. Связь не объявляет одну из них ложной.</p>
+      <form id="contradictionForm">
+        <label>Утверждение A<select name="claim_a" id="claimA" required></select></label>
+        <label>Утверждение B<select name="claim_b" id="claimB" required></select></label>
+        <label>Описание расхождения<textarea name="description" rows="3" placeholder="Различие условий, измерений, масштабов или самих утверждений"></textarea></label>
+        <button class="button secondary" type="submit">Сохранить противоречие</button>
+      </form>
+      <h3>Сохранённые противоречия</h3><div id="contradictionList" class="list"></div>
+    </article>
+  </div>
+  <article class="panel spaced"><div class="row-head"><h2>Утверждения</h2><span id="claimCount" class="count">0</span></div><div id="claimList" class="list"></div></article>
+</section>
+<section id="tab-hypotheses" class="tabpane">
+  <div class="two-col">
+    <article class="panel">
+      <h2>Зафиксировать версию гипотезы</h2><p class="hint">Гипотеза наследует конкретное утверждение. Версия сохраняется неизменяемо.</p>
+      <form id="hypothesisForm">
+        <label>Утверждение-гипотеза<select name="claim_id" id="hypothesisClaim" required></select></label>
+        <label>Область действия<input name="domain" placeholder="Область применимости"></label>
+        <label>Допущения<textarea name="assumptions_text" rows="3" placeholder="Какие допущения использованы"></textarea></label>
+        <button class="button" type="submit">Создать H@v1</button>
+      </form>
+      <h3>Пересмотреть гипотезу</h3>
+      <form id="revisionForm">
+        <label>Гипотеза<select name="hypothesis_id" id="revisionHypothesis" required></select></label>
+        <label>Новая формулировка<textarea name="statement" rows="3" required></textarea></label>
+        <label>Область действия<input name="domain"></label>
+        <label>Новые допущения<textarea name="assumptions_text" rows="2"></textarea></label>
+        <button class="button secondary" type="submit">Создать следующую версию</button>
+      </form>
+    </article>
+    <article class="panel">
+      <h2>Спроектировать проверку</h2>
+      <form id="testForm">
+        <label>Версия гипотезы<select name="version_key" id="testHypothesis" required></select></label>
+        <label>Название теста<input name="title" required></label>
+        <label>Описание<textarea name="description" rows="2"></textarea></label>
+        <label>Ожидаемый исход<select name="expected_outcome"><option value="yes">Да</option><option value="no">Нет</option><option value="unknown">Неизвестен / не предсказан</option></select></label>
+        <label>Метод проверки<input name="method" required placeholder="Как именно проверяется"></label>
+        <label>Стоимость/ресурс (условная величина)<input name="cost" type="number" min="0" step="0.01"></label>
+        <button class="button" type="submit">Создать TEST@v1</button>
+      </form>
+      <h3>Зафиксировать наблюдение</h3>
+      <form id="observationForm">
+        <label>Тест<select name="test_id" id="observationTest" required></select></label>
+        <label>Исход наблюдения<select name="outcome"><option value="yes">Да</option><option value="no">Нет</option><option value="inconclusive">Неопределённый результат</option><option value="missing">Наблюдение отсутствует</option><option value="invalid">Невалидное измерение</option><option value="not_run">Тест не проводился</option></select></label>
+        <label>Источник (для Да/Нет обязателен)<select name="source_id" id="observationSource"></select></label>
+        <label>Группа зависимости<input name="dependency_group" required placeholder="Общий эксперимент/источник/прибор"></label>
+        <label>Метод наблюдения<input name="method" required></label>
+        <label>Условия<textarea name="conditions" rows="2"></textarea></label>
+        <button class="button secondary" type="submit">Записать OBSERVATION</button>
+      </form>
+    </article>
+  </div>
+  <article class="panel spaced"><h2>История версий и испытаний</h2><p class="hint">Наблюдение сравнивается только с прогнозом конкретной версии теста. Версии не смешиваются. Это не вероятностная оценка истины.</p><div id="hypothesisReport" class="list"></div></article>
+</section>
+<section id="tab-sources" class="tabpane">
+  <div class="two-col">
+    <article class="panel">
+      <h2>Зафиксировать источник</h2><p class="hint">Сохраняются исходный текст, метка происхождения и настоящий SHA-256 содержимого.</p>
+      <form id="sourceForm">
+        <label>Название<input name="name" required placeholder="Название источника"></label>
+        <label>Происхождение<input name="source_label" placeholder="URL, файл, эксперимент, автор и т. п."></label>
+        <label>Содержимое<textarea name="content" rows="8" required placeholder="Вставьте текст свидетельства или наблюдения"></textarea></label>
+        <button class="button" type="submit">Снять снимок источника</button>
+      </form>
+    </article>
+    <article class="panel">
+      <h2>Связать источник с утверждением</h2>
+      <form id="evidenceForm">
+        <label>Утверждение<select name="claim_id" id="evidenceClaim" required></select></label>
+        <label>Источник<select name="source_id" id="evidenceSource" required></select></label>
+        <label>Отношение<select name="relation"><option value="supports">Поддерживает</option><option value="opposes">Противоречит</option><option value="contextualizes">Контекстуализирует</option><option value="records">Фиксирует</option></select></label>
+        <label>Группа зависимости<input name="dependency_group" required placeholder="Например: один эксперимент / один первоисточник"></label>
+        <label>Метод получения свидетельства<input name="method" required placeholder="Как получено наблюдение"></label>
+        <label>Условия<textarea name="conditions" rows="2"></textarea></label>
+        <button class="button secondary" type="submit">Связать свидетельство</button>
+      </form>
+    </article>
+  </div>
+  <article class="panel spaced"><h2>Источники и снимки</h2><div id="sourceList" class="list"></div></article>
+</section>
+<section id="tab-matrix" class="tabpane">
+  <article class="panel">
+    <div class="row-head"><div><h2>Исходная матрица из 90 направлений</h2><p class="hint">Исходные поля v0.2 и дополнения RAW_NODES v0.2.1 показаны раздельно, с сохранением происхождения.</p></div><span id="matrixCount" class="count">90</span></div>
+    <div class="context-grid"><label>Поиск<input id="matrixSearch" placeholder="Название, механизм, метод, отказ"></label><label>Раздел<select id="matrixPart"><option value="">Все разделы</option></select></label></div>
+    <div id="matrixAudit" class="definition"></div><div id="matrixList" class="list"></div>
+  </article>
+</section>
+<section id="tab-scalars" class="tabpane">
+  <article class="panel principle-note">
+    <h2>Скалярный реестр практик — PID0</h2>
+    <p class="hint">Внешняя среда предоставляет действующие методики и измерительные процедуры. Реестр не задаёт универсальные оси, 0–100 баллы или фиксированные цели. Сначала выбирается задача и применимая практика; скалярное значение появляется только после измерения конкретного объекта с единицей/шкалой, методом, временным окном и происхождением.</p>
+    <p class="hint"><b>Не смешивать:</b> фреймворк ≠ метрика ≠ измеренный результат. PRISMA — отчётность; GRADE — уверенность в конкретном исходе; FAIR — принципы управления цифровыми объектами; ISO 25010 — модель выбора характеристик качества; SRE — эксплуатационные SLI/SLO. Их нельзя свести к одному баллу.</p>
+  </article>
+  <div class="two-col spaced">
+    <article class="panel">
+      <div class="row-head"><div><h2>Каталог практик и измерений</h2><p class="hint">Отбираемый реестр, не рейтинг популярности и не исчерпывающий список.</p></div><span id="scalarMetricCount" class="count">—</span></div>
+      <div class="context-grid">
+        <label>Поиск по практике / методу<input id="scalarMetricSearch" placeholder="GUM, GRADE, provenance, SLO…"></label>
+        <label>Область применения<select id="scalarContextFilter"><option value="">Все области</option><option value="measurement">Измерения</option><option value="research">Исследование</option><option value="health_evidence">Оценка доказательств в здравоохранении</option><option value="research_data">Данные / FAIR</option><option value="engineering_system">Инженерные системы</option><option value="software_product">ПО / качество</option><option value="web_application">Веб-безопасность</option><option value="user_facing_service">Эксплуатация сервисов</option><option value="probabilistic_forecast">Вероятностные прогнозы</option><option value="software_delivery">Поставка ПО (DORA)</option><option value="software_supply_chain">Цепочка поставки ПО (SLSA)</option><option value="observability">Телеметрия / OpenTelemetry</option><option value="telemetry_pipeline">Pipeline телеметрии</option><option value="build_pipeline">Сборка ПО</option></select></label>
+      </div>
+      <div id="scalarMetricList" class="list"></div>
+    </article>
+    <article class="panel">
+      <h2>Зафиксировать скалярное измерение</h2>
+      <p class="hint">Запись попадёт в append-only журнал как <code>SCALAR_MEASUREMENT_RECORDED</code>. Статус записи (UNKNOWN / NOT_TESTED / NOT_APPLICABLE / NOT_MEASURABLE) отделён от результата процедуры (PASS / FAIL / HIGH / LOW и т. п.). Отсутствие результата не превращается в ноль. Для MEASURED / ESTIMATED / PROXY требуются источник, метод и группа зависимости.</p>
+      <form id="scalarMeasurementForm">
+        <label>Шаблон измерения<select name="metric_id" id="scalarMetricSelect" required><option value="">Загрузка каталога…</option></select></label>
+        <div id="scalarMetricHelp" class="definition">Выберите запись каталога, чтобы увидеть метод, шкалу, формулу и ограничения.</div>
+        <label>Объект / область применения<input name="object_scope" required maxlength="500" placeholder="Какой именно объект, процесс, исследование или сервис"></label>
+        <label>Вариант / ID исхода / требования / квантиль<input name="variant" maxlength="300" placeholder="Например: outcome=survival; ASVS V5.1.1; p95"></label>
+        <div class="context-grid">
+          <label>Значение (без выдумывания)<input name="value" id="scalarValue" placeholder="Число или категория"></label>
+          <label>Единица / шкала<input name="unit" id="scalarUnit" placeholder="Заполнить явно"></label>
+        </div>
+        <label>Статус записи<select name="status"><option value="MEASURED">MEASURED — измерено / оценено по процедуре</option><option value="ESTIMATED">ESTIMATED — оценено моделью</option><option value="PROXY">PROXY — косвенный показатель</option><option value="NOT_MEASURABLE">NOT_MEASURABLE — пока нельзя измерить</option><option value="NOT_APPLICABLE">NOT_APPLICABLE — неприменимо в данном контексте</option><option value="UNKNOWN">UNKNOWN — неизвестно</option><option value="NOT_TESTED">NOT_TESTED — не проверялось</option><option value="INVALID">INVALID — измерение невалидно</option></select></label>
+        <label>Причина / пояснение статуса<input name="status_reason" placeholder="Обязательно для NOT_* / UNKNOWN / INVALID"></label>
+        <label>Процедура измерения / проверки<input name="method" placeholder="Обязательно при MEASURED / ESTIMATED / PROXY"></label>
+        <label>Версия процедуры / прибора / кода<input name="procedure_version" placeholder="Версия документа, прибора, скрипта, commit"></label>
+        <label>Временное окно / когорта<input name="time_window" placeholder="Период, условия отбора, горизонт"></label>
+        <label>Условия<textarea name="conditions" rows="2" placeholder="Среда, условия, population, vantage, исключения"></textarea></label>
+        <div class="context-grid"><label>Отношения / зависимости<input name="relations" placeholder="Связанные объекты, зависимости, общий источник"></label><label>Преобразования / вмешательства<input name="transformations" placeholder="Что менялось между состояниями"></label></div>
+        <div class="context-grid"><label>История / происхождение<input name="history" placeholder="Предыдущие состояния, версии, временной порядок"></label><label>Масштаб / единица анализа<input name="scale" placeholder="Уровень, масштаб, размер выборки/системы"></label></div>
+        <label>Граница применимости<input name="boundary" placeholder="Что включено/исключено; граница вывода"></label>
+        <label>Неопределённость / точность / ограничения<textarea name="uncertainty" rows="2" placeholder="u_c, U и k; CI; малый n; proxy; неизвестная зависимость и т. п."></textarea></label>
+        <div class="context-grid">
+          <label>Числитель (если есть)<input name="numerator" type="number" min="0" step="any"></label>
+          <label>Знаменатель (если есть)<input name="denominator" type="number" min="0.0000001" step="any"></label>
+        </div>
+        <label>Цель / порог / baseline (необязательно)<input name="target_or_comparator" placeholder="Задаётся для этой задачи, не глобально"></label>
+        <label>Основание цели / порога<input name="target_basis" placeholder="Источник или решение PID1, по которому выбран порог"></label>
+        <label>Группа зависимости<input name="dependency_group" placeholder="Общий источник, прибор, выборка, среда; независимость не предполагается"></label>
+        <label>Снимок источника<select name="source_id" id="scalarSource"><option value="">Выберите ранее сохранённый источник</option></select></label>
+        <label>Заметки / неизвестное / открытые ограничения<textarea name="notes" rows="2"></textarea></label>
+        <button class="button" type="submit">Записать измерение в журнал</button>
+      </form>
+    </article>
+  </div>
+  <article class="panel spaced"><div class="row-head"><h2>Записанные измерения</h2><span id="scalarMeasurementCount" class="count">0</span></div><p class="hint">Значения не усредняются и не ранжируются автоматически. Для каждого сохранены версия определения метрики, источник и ссылка на хеш события журнала.</p><div id="scalarMeasurementList" class="list"></div></article>
+</section>
+<section id="tab-sampling" class="tabpane">
+  <div class="two-col">
+    <article class="panel">
+      <h2>Паспорт статистического исследования</h2>
+      <p class="hint">Сначала определяется целевой параметр / estimand и генеральная совокупность. Универсально «самой частой» выборки нет.</p>
+      <form id="samplingForm">
+        <label>Генеральная совокупность<input name="population" required placeholder="К кому/чему относится вывод"></label>
+        <label>Основа отбора (sampling frame)<input name="sampling_frame" required placeholder="Из какого полного/доступного списка отбираем"></label>
+        <label>Единица отбора<input name="unit" required placeholder="Человек, объект, событие, организация"></label>
+        <label>Метод отбора<select name="method"><option value="simple_random">Простая случайная</option><option value="stratified">Стратифицированная</option><option value="cluster">Кластерная</option><option value="systematic">Систематическая</option><option value="convenience">Удобная</option><option value="purposive">Целевая</option><option value="case_control">Случай-контроль</option><option value="panel">Панельная / продольная</option><option value="sequential">Последовательная</option><option value="census">Сплошное наблюдение</option></select></label>
+        <label>Целевой параметр / estimand<select name="estimand"><option value="mean">Среднее</option><option value="proportion">Доля</option><option value="variance">Дисперсия</option><option value="median">Медиана</option><option value="quantile">Квантиль</option><option value="rate">Частота / интенсивность</option><option value="regression_parameter">Параметр модели / регрессии</option><option value="treatment_effect">Эффект воздействия</option><option value="time_to_event">Время до события</option><option value="network_parameter">Характеристика сети</option><option value="distribution">Распределение</option><option value="other">Другое</option></select></label>
+        <label>Наблюдаемый исход / переменная<input name="outcome" required placeholder="Что непосредственно регистрируется"></label>
+        <label>Плановый объём выборки<input name="planned_n" type="number" min="1" placeholder="Необязательно"></label>
+        <label>Страты / кластеры / интервалы<textarea name="structure" rows="2" placeholder="Если применимо"></textarea></label>
+        <label>Механизм пропусков<input name="missingness" placeholder="MCAR / MAR / MNAR / неизвестен / не применимо"></label>
+        <label>Зависимости и повторные измерения<input name="dependencies" placeholder="Кластеризация, повторы, общие источники"></label>
+        <label>План анализа и ограничения<textarea name="analysis_plan" rows="3"></textarea></label>
+        <button class="button" type="submit">Сохранить план выборки</button>
+      </form>
+    </article>
+    <article class="panel">
+      <h2>Что именно наблюдают?</h2>
+      <div class="definition"><b>Не существует одного параметра для всех исследований.</b> Параметр выводится из вопроса и целевого утверждения.</div>
+      <ul class="clean-list">
+        <li><b>Среднее:</b> центр числовой характеристики.</li>
+        <li><b>Доля:</b> частота бинарного признака.</li>
+        <li><b>Дисперсия / квантиль:</b> разброс и положение распределения.</li>
+        <li><b>Эффект воздействия:</b> разность/отношение исходов при заданных стратегиях.</li>
+        <li><b>Параметр модели:</b> связь переменных при явных предположениях.</li>
+        <li><b>Сетевые характеристики:</b> структура отношений, центральность, связность и др.</li>
+      </ul>
+      <div class="definition warning"><b>Выборка ≠ свидетельство независимости.</b> Повторные наблюдения, общая организация, один прибор или один первоисточник могут создавать зависимость.</div>
+      <h3>Сохранённые планы</h3><div id="samplingList" class="list"></div>
+    </article>
+  </div>
+</section>
+<section id="tab-audit" class="tabpane">
+  <div class="row-head"><div><h2>Аудит ошибки изоляции</h2><p class="hint">Пробелы показываются явно. Аудит не объявляет истину и не удаляет противоречия.</p></div><button id="refreshAudit" class="button secondary">Обновить</button></div>
+  <article class="panel"><div id="auditSummary"></div><div id="auditList" class="list"></div></article>
+  <article class="panel spaced"><h2>Целостность журнала</h2><div id="verifyDetail"></div><p class="hint">Хеш-цепочка обнаруживает локальную модификацию, но без внешней подписи/закрепления не защищает от полной переписи базы вместе со всеми хешами.</p></article>
+</section>
+<section id="tab-device" class="tabpane"></section>
+<section id="tab-dynamics" class="tabpane"></section>
+<footer><span>Локальный прототип · данные хранятся в SQLite на этой машине</span><span id="eventMeta"></span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+<script src="/assets/device_ui.js"></script>
+</body></html>

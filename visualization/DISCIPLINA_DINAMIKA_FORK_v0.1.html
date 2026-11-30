@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PID0 · Бытие — динамика VERS = FORK</title>
+<style>
+:root{
+  --bg:#f4f6f7;--paper:#fff;--ink:#17212b;--muted:#60717d;--line:#d6dfe4;
+  --blue:#145ca8;--blue2:#dcecff;--teal:#08766d;--teal2:#dff3ef;
+  --orange:#b76522;--orange2:#fff0df;--violet:#7250a1;--violet2:#efe8fa;
+  --red:#a64040;--red2:#fbeaea;--dark:#203544;--shadow:0 12px 32px rgba(17,35,48,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:26px}
+.wrap{max-width:1480px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:18px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(28px,3vw,42px);line-height:1.04;margin:7px 0 6px;letter-spacing:-.035em}
+.sub{margin:0;color:var(--muted);max-width:850px}
+.version{border:1px solid var(--line);background:var(--paper);padding:8px 12px;border-radius:999px;font:700 11px/1.3 ui-monospace,monospace;white-space:nowrap}
+.frame{background:var(--paper);border:1px solid #9aadb8;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.frameHead{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;background:#eaf0f3;border-bottom:1px solid var(--line)}
+.frameHead strong{font-size:15px;letter-spacing:.025em}
+.frameHead span{font:700 11px ui-monospace,monospace;color:#4d626f}
+.main{padding:18px 18px 14px}
+.coreBand{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:stretch;margin-bottom:14px}
+.core{border:2px solid var(--blue);border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#f8fbff,#e8f2ff);position:relative}
+.core .pid{font:800 11px ui-monospace,monospace;letter-spacing:.08em;color:var(--blue)}
+.core h2{font-size:21px;margin:5px 0 4px;line-height:1.1}
+.core .uni{font-size:15px;font-weight:800;color:#133f6a}
+.core .fixed{font-size:11px;color:#4b6172;margin-top:8px}
+.core:after{content:"";position:absolute;right:-20px;top:50%;width:18px;border-top:2px solid var(--blue)}
+.coreText{border:1px solid var(--line);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:#fbfcfd}
+.coreText .operator{font-size:21px;font-weight:850;letter-spacing:-.02em;color:var(--teal)}
+.coreText p{margin:0;color:var(--muted);font-size:13px}
+.stageShell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fcfdfd}
+.stageTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line);background:#f8fafb}
+.stageTop strong{font-size:13px}
+.stageTop small{font:11px ui-monospace,monospace;color:var(--muted)}
+.svgWrap{overflow-x:auto;background:linear-gradient(180deg,#fcfdfd,#f9fbfc)}
+svg{display:block;width:100%;min-width:920px;height:auto}
+.timeAxis{stroke:#b7c5ce;stroke-width:1.4}
+.axisTick{stroke:#b7c5ce;stroke-width:1.4}
+.axisLabel{font:700 11px ui-monospace,monospace;fill:#687c88}
+.trackLabel{font:800 11px ui-monospace,monospace;fill:#425663;letter-spacing:.06em}
+.pathA,.pathB,.pathX{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.pathA{stroke:var(--teal)}.pathB{stroke:var(--orange)}.pathX{stroke:var(--violet)}
+.pathA.ghost,.pathB.ghost,.pathX.ghost{stroke-width:2;opacity:.13}
+.segment{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease,opacity .3s ease}
+.segment.a{stroke:var(--teal)}.segment.b{stroke:var(--orange)}.segment.x{stroke:var(--violet)}
+.eventDot{fill:#fff;stroke:var(--dark);stroke-width:2}
+.stateDot{stroke:#fff;stroke-width:3}
+.stateDot.a{fill:var(--teal)}.stateDot.b{fill:var(--orange)}.stateDot.x{fill:var(--violet)}
+.rootCircle{fill:var(--blue);stroke:#fff;stroke-width:5}
+.rootHalo{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:.27}
+.rootLabel{font:800 12px ui-monospace,monospace;fill:#fff;text-anchor:middle}
+.rootSub{font:700 10px ui-monospace,monospace;fill:#dcecff;text-anchor:middle}
+.branchLabel{font:800 12px ui-monospace,monospace;letter-spacing:.08em}
+.branchLabel.a{fill:var(--teal)}.branchLabel.b{fill:var(--orange)}.branchLabel.x{fill:var(--violet)}
+.eventLabel{font:800 11px ui-monospace,monospace;fill:#14665e}
+.eventNote{font:11px system-ui,sans-serif;fill:#60717d}
+.interaction{fill:none;stroke:var(--violet);stroke-width:2.4;stroke-dasharray:7 6;opacity:0;transition:opacity .35s ease}
+.interactionText{font:800 11px ui-monospace,monospace;fill:var(--violet);opacity:0;transition:opacity .35s ease}
+.emergenceRing{fill:var(--violet2);stroke:var(--violet);stroke-width:2.5;opacity:0;transition:opacity .35s ease}
+.hiddenByTime{opacity:0;pointer-events:none;transition:opacity .3s ease}
+.visibleByTime{opacity:1;transition:opacity .3s ease}
+.timeline{padding:15px 17px 17px;border-top:1px solid var(--line);background:#f7f9fa}
+.timelineHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.timelineHead strong{font-size:13px}.timeNow{font:800 12px ui-monospace,monospace;color:var(--blue)}
+.controls{display:grid;grid-template-columns:auto auto auto minmax(160px,1fr) auto;align-items:center;gap:9px}
+button{font:inherit;cursor:pointer}
+.ctrl{height:36px;border:1px solid #b9c8d1;background:white;color:var(--ink);border-radius:8px;padding:0 12px;font-size:12px;font-weight:700}
+.ctrl.primary{background:var(--blue);border-color:var(--blue);color:white;min-width:84px}
+.ctrl:focus-visible,input:focus-visible{outline:3px solid #77aee5;outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.phaseDesc{display:grid;grid-template-columns:140px 1fr;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:white}
+.phaseDesc .phaseNo{font:800 11px ui-monospace,monospace;color:var(--blue)}
+.phaseDesc strong{display:block;font-size:14px;margin-bottom:2px}
+.phaseDesc p{margin:0;color:var(--muted);font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 3px 0;color:var(--muted);font-size:11px}
+.legendItem{display:flex;align-items:center;gap:7px}.swatch{width:24px;border-top:4px solid var(--teal);border-radius:9px}.swatch.b{border-color:var(--orange)}.swatch.x{border-color:var(--violet)}.swatch.dash{border-top:2px dashed var(--violet)}.swatch.fixed{width:10px;height:10px;border:2px solid var(--blue);border-radius:50%}
+.bottomGrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin-top:14px}
+.info{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.info h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info p{margin:0;font-size:13px}.info.fixed{border-top:3px solid var(--blue)}.info.dynamic{border-top:3px solid var(--teal)}.info.rule{border-top:3px solid var(--orange)}
+.foot{display:flex;justify-content:space-between;gap:12px;color:#6b7b85;font-size:11px;margin:13px 3px 0}
+@media(max-width:850px){body{padding:12px}.header{align-items:flex-start;flex-direction:column}.coreBand{grid-template-columns:1fr}.core:after{display:none}.controls{grid-template-columns:auto auto auto 1fr}.controls .timeNow{grid-column:1/-1}.phaseDesc{grid-template-columns:1fr}.bottomGrid{grid-template-columns:1fr}.frameHead{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div><div class="eyebrow">Дисциплина мышления · процессная визуализация</div><h1>Единый корень → динамика разветвления</h1><p class="sub">Один PID1 остаётся неподвижной точкой. VERS = FORK показан как операция, происходящая в процессе, а не как отдельный блок или уровень.</p></div>
+    <div class="version">VISUAL MODEL · 0.1</div>
+  </header>
+  <section class="frame" aria-label="PID0 — Бытие, динамика единого процесса">
+    <div class="frameHead"><strong>PID0 · БЫТИЕ — ВСЁ ПОЛЕ ПРОЦЕССА</strong><span>ЕДИНСТВО · ОТНОШЕНИЯ · ИСТОРИЯ · ПРЕОБРАЗОВАНИЕ</span></div>
+    <div class="main">
+      <div class="stageShell">
+        <div class="stageTop"><strong>ТРАЕКТОРИИ СТАНОВЛЕНИЯ · ВРЕМЕННАЯ ПРОЕКЦИЯ</strong><small>СЛАЙДЕР УПРАВЛЯЕТ ВРЕМЕНЕМ ПРОЦЕССА</small></div>
+        <div class="svgWrap">
+          <svg id="processSvg" viewBox="0 0 1260 500" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Динамика процесса VERS = FORK внутри PID0</title>
+            <desc id="svgDesc">Из единственной неподвижной точки PID1 выходят две траектории. Они изменяются во времени, взаимодействуют, преобразуются и участвуют в возникновении новой формы. Все процессы находятся внутри PID0.</desc>
+            <defs>
+              <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#08766d"/></marker>
+              <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b76522"/></marker>
+              <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7250a1"/></marker>
+              <marker id="arrowBoth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7250a1"/></marker>
+            </defs>
+            <!-- time axis -->
+            <line x1="110" y1="55" x2="1190" y2="55" class="timeAxis"/>
+            <g id="timeTicks"></g>
+            <!-- fixed core -->
+            <circle cx="112" cy="250" r="58" class="rootHalo"/>
+            <circle cx="112" cy="250" r="48" class="rootCircle"/>
+            <text x="112" y="232" class="rootLabel">PID1</text>
+            <text x="112" y="248" class="rootSub">СОЗНАНИЕ</text>
+            <text x="112" y="264" class="rootSub">UNI = 1</text>
+            <text x="112" y="279" class="rootSub">FIX</text>
+            <text x="112" y="330" text-anchor="middle" class="trackLabel">ЕДИНСТВЕННЫЙ КОРЕНЬ</text>
+            <text x="112" y="347" text-anchor="middle" class="eventNote">НЕПОДВИЖНАЯ ТОЧКА</text>
+            <!-- single fork operation integrated into trajectory, not a separate box -->
+            <path d="M160 250 C195 250 222 250 275 250" fill="none" stroke="#145ca8" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M275 250 C315 250 332 190 390 160 C470 117 568 125 650 150 C720 172 790 185 880 180" class="segment a" id="segA1" marker-end="url(#arrowTeal)"/>
+            <path d="M275 250 C315 250 332 310 390 340 C470 383 568 375 650 350 C720 328 790 315 880 320" class="segment b" id="segB1" marker-end="url(#arrowOrange)"/>
+            <text x="288" y="207" class="eventLabel">VERS = FORK</text>
+            <text x="288" y="223" class="eventNote">одна операция · расходятся траектории</text>
+            <!-- trajectory labels -->
+            <text x="445" y="104" class="branchLabel a">ТРАЕКТОРИЯ α</text>
+            <text x="445" y="420" class="branchLabel b">ТРАЕКТОРИЯ β</text>
+            <!-- changing states -->
+            <circle cx="390" cy="160" r="8" class="stateDot a"/>
+            <circle cx="390" cy="340" r="8" class="stateDot b"/>
+            <circle cx="650" cy="150" r="8" class="stateDot a"/>
+            <circle cx="650" cy="350" r="8" class="stateDot b"/>
+            <circle cx="880" cy="180" r="8" class="stateDot a"/>
+            <circle cx="880" cy="320" r="8" class="stateDot b"/>
+            <!-- interactions between trajectories -->
+            <path id="interact1" class="interaction" d="M625 165 C665 205 665 295 625 335" marker-start="url(#arrowBoth)" marker-end="url(#arrowBoth)"/>
+            <text id="interactText" x="680" y="205" class="interactionText">ВЗАИМОДЕЙСТВИЕ α ↔ β</text>
+            <text id="interactSub" x="680" y="223" class="eventNote" opacity="0">отношения изменяют обе траектории</text>
+            <!-- both original trajectories continue after interaction -->
+            <path id="segA2" pathLength="1" class="segment a" d="M880 180 C960 175 1030 125 1175 130" marker-end="url(#arrowTeal)"/>
+            <path id="segB2" pathLength="1" class="segment b" d="M880 320 C960 325 1030 375 1175 370" marker-end="url(#arrowOrange)"/>
+            <!-- a new form arises from the interaction; it does not replace or merge alpha and beta -->
+            <circle id="interactionOrigin" cx="650" cy="250" r="7" class="eventDot" opacity="0"/>
+            <path id="segXLead" pathLength="1" class="segment x" d="M650 250 C730 250 800 250 868 250"/>
+            <circle id="emergenceRing" cx="900" cy="250" r="34" class="emergenceRing"/>
+            <circle id="emergenceDot" cx="900" cy="250" r="12" class="stateDot x" opacity="0"/>
+            <text id="emergenceLabel" x="900" y="386" text-anchor="middle" class="branchLabel x" opacity="0">НОВАЯ ФОРМА X</text>
+            <text id="emergenceNote" x="900" y="404" text-anchor="middle" class="eventNote" opacity="0">α и β продолжаются</text>
+            <!-- new form has its own continuation; it is not a second root -->
+            <path id="segX" pathLength="1" class="segment x" d="M912 250 C990 250 1080 250 1175 250" marker-end="url(#arrowViolet)"/>
+            <text id="continueLabel" x="1090" y="220" text-anchor="middle" class="branchLabel x" opacity="0">ДАЛЬНЕЙШЕЕ СТАНОВЛЕНИЕ</text>
+            <!-- moving markers -->
+            <circle id="particleA" r="7" fill="#08766d" stroke="#fff" stroke-width="3"/>
+            <circle id="particleB" r="7" fill="#b76522" stroke="#fff" stroke-width="3"/>
+            <circle id="particleX" r="7" fill="#7250a1" stroke="#fff" stroke-width="3" opacity="0"/>
+            <text x="112" y="465" class="eventNote">Время движется → состояния и отношения меняются; PID1 остаётся единственным корнем.</text>
+          </svg>
+        </div>
+        <div class="timeline">
+          <div class="timelineHead"><strong>ХОД ПРОЦЕССА</strong><span class="timeNow" id="timeLabel">t₀ · ЕДИНСТВЕННАЯ ТОЧКА</span></div>
+          <div class="controls">
+            <button class="ctrl primary" id="playBtn" type="button">▶ Пуск</button>
+            <button class="ctrl" id="stepBack" type="button" aria-label="Предыдущий этап">← Шаг</button>
+            <button class="ctrl" id="stepNext" type="button" aria-label="Следующий этап">Шаг →</button>
+            <input id="timeSlider" type="range" min="0" max="5" step="1" value="0" aria-label="Время процесса от 0 до 5">
+            <span class="timeNow" id="timeCount">0 / 5</span>
+          </div>
+          <div class="phaseDesc" aria-live="polite">
+            <div class="phaseNo" id="phaseNo">ЭТАП 00</div>
+            <div><strong id="phaseTitle">Единственная неподвижная точка</strong><p id="phaseText">PID1 = СОЗНАНИЕ = UNI=1. Вся дальнейшая динамика рассматривается внутри PID0 · БЫТИЕ.</p></div>
+          </div>
+          <div class="legend">
+            <span class="legendItem"><i class="swatch fixed"></i> неподвижный корень</span>
+            <span class="legendItem"><i class="swatch"></i> траектория α</span>
+            <span class="legendItem"><i class="swatch b"></i> траектория β</span>
+            <span class="legendItem"><i class="swatch dash"></i> взаимодействие</span>
+            <span class="legendItem"><i class="swatch x"></i> новая форма / продолжение</span>
+          </div>
+        </div>
+      </div>
+      <div class="bottomGrid">
+        <div class="info fixed"><h3>НЕПОДВИЖНО</h3><p><b>PID1 = UNI = 1.</b> Единственный корень и неподвижная точка. Не размножается и не превращается в набор отдельных корней.</p></div>
+        <div class="info dynamic"><h3>ИЗМЕНЯЕТСЯ</h3><p>Траектории, состояния, отношения, история, последствия взаимодействий и возникшие формы.</p></div>
+        <div class="info rule"><h3>ВАЖНО ПРО МОДЕЛЬ</h3><p>Это наглядная схема процесса, а не численная симуляция и не доказанный универсальный закон. Реальные правила переходов задаются отдельной моделью и данными.</p></div>
+      </div>
+      <div class="info" style="margin-top:12px">
+        <h3>МЕТОД ВИЗУАЛИЗАЦИИ · ЧТО ВЗЯТО ИЗ ПРОВЕРЯЕМЫХ ПРАКТИК</h3>
+        <p><b>UML state-machine:</b> состояния, события и переходы — для дискретных изменений. <b>System Dynamics:</b> траектории, взаимодействия и обратные связи — для динамики; здесь пока нет количественных stock/flow, потому что исходные переменные и уравнения не заданы. <b>Временная шкала:</b> показывает порядок и длительность фаз. <b>Управление движением:</b> пуск, пауза, шаги, ползунок и учёт системного reduced-motion.</p>
+        <p style="margin-top:7px;color:var(--muted)">BPMN намеренно не выбран как основная нотация: он предназначен прежде всего для моделирования бизнес-процессов и рабочих потоков, а не для онтологии становления.</p>
+      </div>
+    </div>
+  </section>
+  <div class="foot"><span>Нотация: временная диаграмма траекторий + события/переходы + взаимодействия.</span><span>Анимацию можно остановить; доступен пошаговый режим.</span></div>
+  <section class="info" style="margin-top:14px">
+    <h3>МЕТОДИЧЕСКИЕ ИСТОЧНИКИ</h3>
+    <p><a href="https://www.omg.org/spec/UML/2.5.1/About-UML/" target="_blank" rel="noreferrer">OMG UML 2.5.1</a> — состояния, события и переходы; <a href="https://onlinelibrary.wiley.com/page/journal/10991727/homepage/forauthors.html" target="_blank" rel="noreferrer">System Dynamics Review: требования к диаграммам</a> — читаемые траектории, видимые петли и раздельная документация модели; <a href="https://www.gov.uk/government/publications/systems-thinking-for-civil-servants/toolkit" target="_blank" rel="noreferrer">GOV.UK Systems Thinking Toolkit</a> — карты динамики для проигрывания альтернативных путей; <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions" target="_blank" rel="noreferrer">W3C WCAG 2.2</a> — контроль движения и возможность его отключить.</p>
+    <p style="margin-top:7px;color:var(--muted)">Это проектная комбинация подходов, а не диаграмма, сертифицированная по одному стандарту. BPMN не применён как основная нотация: он предназначен прежде всего для бизнес-процессов (<a href="https://www.omg.org/spec/BPMN/2.0.2/About-BPMN/" target="_blank" rel="noreferrer">OMG BPMN 2.0.2</a>).</p>
+  </section>
+</div>
+<script>
+(() => {
+  const phases = [
+    {t:'t₀ · ЕДИНСТВЕННАЯ ТОЧКА',title:'Единственная неподвижная точка',text:'PID1 = СОЗНАНИЕ = UNI=1. Вся дальнейшая динамика рассматривается внутри PID0 · БЫТИЕ.'},
+    {t:'t₁ · РАЗВЕТВЛЕНИЕ',title:'VERS = FORK — процесс начинается',text:'Одна операция разветвления непосредственно из PID1. Возникают различающиеся траектории α и β; FORK не вынесен в отдельный уровень.'},
+    {t:'t₂ · СТАНОВЛЕНИЕ',title:'Траектории изменяются во времени',text:'α и β проходят собственные последовательности состояний. У каждой сохраняется история происхождения от единственного корня.'},
+    {t:'t₃ · ВЗАИМОДЕЙСТВИЕ',title:'Траектории входят в отношения',text:'α ↔ β: взаимодействие влияет на последующие состояния обеих траекторий. Связь показана отдельно от самих траекторий.'},
+    {t:'t₄ · ПРЕОБРАЗОВАНИЕ',title:'Возникает новая форма, различия сохраняются',text:'В этом демонстрационном сценарии взаимодействие порождает форму X. Траектории α и β продолжаются самостоятельно; X не сливает и не заменяет их.'},
+    {t:'t₅ · ПРОДОЛЖЕНИЕ',title:'Три взаимосвязанные траектории продолжаются',text:'α и β сохраняют собственную историю; возникшая X продолжает процесс как новая форма с происхождением из их взаимодействия. Единственный корень остаётся PID1.'}
+  ];
+  const $ = id => document.getElementById(id);
+  const slider=$('timeSlider'), play=$('playBtn');
+  const segs=['segA1','segB1','interact1','segA2','segB2','segXLead','interactionOrigin','emergenceRing','emergenceDot','segX','particleX','emergenceLabel','emergenceNote','continueLabel','interactText','interactSub'];
+  let current=0,timer=null;
+  function pathPoint(pathId,p){
+    const path=$(pathId), len=path.getTotalLength(), pt=path.getPointAtLength(Math.max(0,Math.min(1,p))*len);
+    return {x:pt.x,y:pt.y};
+  }
+  function show(el,yes){el.style.opacity=yes?'1':'0'}
+  function setStage(v){
+    current=Math.max(0,Math.min(5,Number(v)));slider.value=current;
+    $('timeLabel').textContent=phases[current].t;$('timeCount').textContent=`${current} / 5`;
+    $('phaseNo').textContent=`ЭТАП ${String(current).padStart(2,'0')}`;
+    $('phaseTitle').textContent=phases[current].title;$('phaseText').textContent=phases[current].text;
+    const draw=(id,yes)=>{const e=$(id);if(!e)return; e.style.strokeDasharray='1';e.style.strokeDashoffset=yes?'0':'1';show(e,yes)};
+    draw('segA1',current>=1);draw('segB1',current>=1);
+    show($('interact1'),current>=3);show($('interactText'),current>=3);show($('interactSub'),current>=3);
+    draw('segA2',current>=3);draw('segB2',current>=3);
+    draw('segXLead',current>=4);show($('interactionOrigin'),current>=4);
+    show($('emergenceRing'),current>=4);show($('emergenceDot'),current>=4);show($('emergenceLabel'),current>=4);show($('emergenceNote'),current>=4);
+    draw('segX',current>=5);show($('continueLabel'),current>=5);show($('particleX'),current>=5);
+    const pa=current<2?pathPoint('segA1',current===0?0.02:0.18):current===2?pathPoint('segA1',.62):pathPoint('segA2',current===3?.30:current===4?.66:.92);
+    const pb=current<2?pathPoint('segB1',current===0?0.02:0.18):current===2?pathPoint('segB1',.62):pathPoint('segB2',current===3?.30:current===4?.66:.92);
+    $('particleA').setAttribute('cx',pa.x);$('particleA').setAttribute('cy',pa.y);show($('particleA'),current>=1);
+    $('particleB').setAttribute('cx',pb.x);$('particleB').setAttribute('cy',pb.y);show($('particleB'),current>=1);
+    const px=pathPoint('segX',.78);$('particleX').setAttribute('cx',px.x);$('particleX').setAttribute('cy',px.y);
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}play.textContent='▶ Пуск';play.setAttribute('aria-pressed','false')}
+  function step(){if(current>=5){stop();return}setStage(current+1);if(current>=5)stop()}
+  play.addEventListener('click',()=>{
+    if(timer){stop();return}
+    if(current>=5)setStage(0);
+    play.textContent='Ⅱ Пауза';play.setAttribute('aria-pressed','true');
+    timer=setInterval(step,1850);
+  });
+  $('stepBack').addEventListener('click',()=>{stop();setStage(current-1)});
+  $('stepNext').addEventListener('click',()=>{stop();setStage(current+1)});
+  slider.addEventListener('input',()=>{stop();setStage(slider.value)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  const ticks=$('timeTicks');
+  for(let i=0;i<6;i++){
+    const x=160+i*202;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('y1','48');line.setAttribute('y2','62');line.setAttribute('class','axisTick');ticks.appendChild(line);
+    const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('x',x);text.setAttribute('y','36');text.setAttribute('text-anchor','middle');text.setAttribute('class','axisLabel');text.textContent=`t${i}`;ticks.appendChild(text);
+  }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){play.disabled=true;play.textContent='Анимация отключена';play.title='Системная настройка уменьшения движения; используйте пошаговое управление'}
+  setStage(0);
+})();
+</script>
+</body>
+</html>

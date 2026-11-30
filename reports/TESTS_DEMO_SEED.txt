@@ -1,0 +1,10 @@
+DEMO_CREATED home=/tmp/tmp.4JfiwM8AjY/demo branch=FORK-412211895bbc claims=CLM-248f45959f3b,CLM-da71473b63f5 hypothesis=HYP-871e317dfc8b test=TST-fb211a061258 observation=OBS-6bb55f7ae5fc
+Все данные синтетические и явно помечены DEMO. Запустите: python run.py --home /tmp/tmp.4JfiwM8AjY/demo --port 8765
+{
+  "ok": true,
+  "events": 13,
+  "head": "25976928de1ed1c9a8513f89bdc22014a5f125e788bb76c3b6e6e6109c77d794"
+}
+usage: demo_seed.py [-h] [--home HOME]
+demo_seed.py: error: в /tmp/tmp.4JfiwM8AjY/demo/thinking.db уже есть БД; выберите новый --home, чтобы не смешивать демонстрацию с рабочими данными
+second_run_exit=2 (expected nonzero; refuses overwrite)

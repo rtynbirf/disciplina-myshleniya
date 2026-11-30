@@ -1,0 +1,23 @@
+test_absolute_true_status_is_rejected (test_system.SystemTests.test_absolute_true_status_is_rejected) ... ok
+test_claim_context_gaps_reported_not_hidden (test_system.SystemTests.test_claim_context_gaps_reported_not_hidden) ... ok
+test_contradiction_preserves_both_claims (test_system.SystemTests.test_contradiction_preserves_both_claims) ... ok
+test_event_tampering_detected (test_system.SystemTests.test_event_tampering_detected) ... ok
+test_explicit_not_applicable_requires_reason (test_system.SystemTests.test_explicit_not_applicable_requires_reason) ... ok
+test_fork_paths_trace_to_pid1 (test_system.SystemTests.test_fork_paths_trace_to_pid1) ... ok
+test_hypothesis_test_observation_are_version_bound (test_system.SystemTests.test_hypothesis_test_observation_are_version_bound) ... ok
+test_matrix_has_90_records_and_separate_enrichment (test_system.SystemTests.test_matrix_has_90_records_and_separate_enrichment) ... ok
+test_nonempty_journal_without_pid1_is_not_repaired_by_guessing (test_system.SystemTests.test_nonempty_journal_without_pid1_is_not_repaired_by_guessing) ... ok
+test_nonexistent_parent_rejected (test_system.SystemTests.test_nonexistent_parent_rejected) ... ok
+test_observation_cannot_attach_to_wrong_test_hash (test_system.SystemTests.test_observation_cannot_attach_to_wrong_test_hash) ... ok
+test_sample_plan_requires_population_and_estimand (test_system.SystemTests.test_sample_plan_requires_population_and_estimand) ... ok
+test_single_pid1_is_created_once (test_system.SystemTests.test_single_pid1_is_created_once) ... ok
+test_source_has_real_sha256_and_evidence_needs_dependency (test_system.SystemTests.test_source_has_real_sha256_and_evidence_needs_dependency) ... ok
+test_statistics_are_descriptive_not_population_inference (test_system.SystemTests.test_statistics_are_descriptive_not_population_inference) ... ok
+test_unique_fixed_point_is_not_created_by_fork (test_system.SystemTests.test_unique_fixed_point_is_not_created_by_fork) ... ok
+test_unknown_prediction_and_missing_observation_are_not_confirmation (test_system.SystemTests.test_unknown_prediction_and_missing_observation_are_not_confirmation) ... ok
+test_verify_reports_unparseable_ledger (test_system.SystemTests.test_verify_reports_unparseable_ledger) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.185s
+
+OK

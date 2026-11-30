@@ -1,0 +1,2 @@
+{ ok: 240, undist: 60, avgSteps: '3.72' }
+ok device

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ORNAMENTAL MYTHO-REALISM · стиль-канон ПРАВИЛО 24 · лицо тела disciplina-myshleniya -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Дисциплина мышления — ДМ-автомат v0.6.0">
+  <defs>
+    <linearGradient id="umber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2b1e"/>
+      <stop offset="1" stop-color="#241a12"/>
+    </linearGradient>
+    <pattern id="meander" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M4 36 V12 H28 V28 H16 V20" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.35"/>
+    </pattern>
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 13 H26 M13 0 V26" stroke="#c9a227" stroke-width="0.6" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#umber)"/>
+  <rect width="1200" height="400" fill="url(#lattice)"/>
+  <rect x="6" y="6" width="1188" height="388" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <rect x="18" y="18" width="1164" height="364" fill="none" stroke="#c9a227" stroke-width="1"/>
+  <rect x="0" y="0" width="1200" height="56" fill="url(#meander)" opacity="0.8"/>
+  <rect x="0" y="344" width="1200" height="56" fill="url(#meander)" opacity="0.8"/>
+
+  <!-- голова-солнце: автомат с червенцом вермильона -->
+  <circle cx="220" cy="188" r="74" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+  <circle cx="220" cy="188" r="60" fill="none" stroke="#26619c" stroke-width="1.5"/>
+  <circle cx="220" cy="188" r="46" fill="none" stroke="#c0392b" stroke-width="1.2"/>
+  <!-- 10 состояний по кругу -->
+  <g fill="#f3ecd8">
+    <circle cx="220" cy="142" r="4.5"/><circle cx="257" cy="154" r="4.5"/><circle cx="274" cy="188" r="4.5"/>
+    <circle cx="257" cy="222" r="4.5"/><circle cx="220" cy="234" r="4.5"/><circle cx="183" cy="222" r="4.5"/>
+    <circle cx="166" cy="188" r="4.5"/><circle cx="183" cy="154" r="4.5"/><circle cx="212" cy="132" r="4.5"/>
+    <circle cx="242" cy="236" r="4.5"/>
+  </g>
+  <!-- меандр переходов внутри головы -->
+  <path d="M168 200 Q200 150 240 168 T262 206 M180 168 Q220 236 252 176" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.9"/>
+
+  <!-- титул -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="330" y="150" fill="#f3ecd8" font-size="64" letter-spacing="2">ДИСЦИПЛИНА МЫШЛЕНИЯ</text>
+    <text x="334" y="196" fill="#c9a227" font-size="26" letter-spacing="6">МЕХАНИЗМ · УСТРОЙСТВО · КОНЕЧНЫЙ АВТОМАТ</text>
+    <line x1="336" y1="216" x2="1150" y2="216" stroke="#c9a227" stroke-width="1"/>
+    <text x="334" y="248" fill="#e6dcc3" font-size="20">Q = 10 состояний · Σ = 12 символов · δ = 120 клеток</text>
+    <text x="334" y="278" fill="#e6dcc3" font-size="20">10 переходов · 40 именованных запретов · 70 наблюдений · дыр 0</text>
+    <text x="334" y="316" fill="#26619c" font-size="19" letter-spacing="1">голова — свёртка журнала · SHA-256 цепь · append-only</text>
+  </g>
+
+  <!-- пломба версии -->
+  <g>
+    <rect x="1032" y="60" width="126" height="34" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+    <text x="1095" y="83" text-anchor="middle" fill="#c9a227" font-family="Georgia, serif" font-size="19">v0.6.0</text>
+  </g>
+
+  <g font-family="Georgia, serif" font-size="13" fill="#b8a988">
+    <text x="34" y="375">ЧЕЛОВЕК ВНЕ АВТОМАТА · ТАБЛИЦА ЕСТЬ ЗАКОН · ЗАПРЕТ ИМЕНОВАН · РЕКОГНОСЦИРОВКА ПЕРЕД ОТРЕЗОМ</text>
+    <text x="920" y="375">ORM · REVE=РЕВО · 2026-11-30</text>
+  </g>
+</svg>

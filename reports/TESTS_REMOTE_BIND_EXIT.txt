@@ -1,0 +1,3 @@
+usage: run.py [-h] [--home HOME] [--host HOST] [--port PORT]
+run.py: error: prototype binds to localhost only; remote exposure is intentionally disabled
+exit=2
