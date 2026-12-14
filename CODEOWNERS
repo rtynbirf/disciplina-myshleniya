@@ -1,0 +1,3 @@
+# CODEOWNERS тела «disciplina-myshleniya» — владельцы обязательны к ревью
+*       @rtynbirf
+/.github/  @rtynbirf
