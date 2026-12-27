@@ -1,8 +1,8 @@
 {
  "hologram": 1,
- "root": "1eee5e987ca6a308e7b724ca36590c1bfbe561016963368ed3dee37a2595f4af",
- "n": 92,
- "storage": 87,
+ "root": "912eea69f15be7dd76f5946ffb2f32357b16962826951a26589238f6d5648f25",
+ "n": 93,
+ "storage": 88,
  "r": 3,
  "self": {
   "name": "disciplina-myshleniya",
@@ -272,6 +272,10 @@
    "hash": "4c39d20bd6af837f71ac1781123d23225978922ff387c86e0766ba3b835091df"
   },
   {
+   "name": "protochelovek",
+   "hash": "d79ce9615b78db543268c5f5c2e7ddc6b7beb4a17daef39eb3bd5f210988e079"
+  },
+  {
    "name": "red-thread-debt-audit",
    "hash": "738246536bc3708b974314056ab9c13659ece7cb2796376b438214717f74cf8f"
   },
@@ -398,12 +402,6 @@
    "desc": "МЕТА-КАРТА вселенной из публичного API. Подделка = красный CI.",
    "lang": "Python",
    "cluster": ""
-  },
-  {
-   "name": "polymath-atlas-v107",
-   "desc": "POLYMATH-ATLAS v107.1-FINAL — honest evidence-audit framework in Lean 4. VERIFIED ENGINEERING FRAMEWORK (prototype), not a theorem prover. Open verification protocol in README.",
-   "lang": "Python",
-   "cluster": "ATLASES"
   }
  ]
 }
