@@ -244,8 +244,8 @@
     },
     {
       "path": "hologram.json",
-      "sha256": "27ce09e21c61aa02e3ee7b9bf616188621a19b5ea0dc8a9cd647bc0f35d7e15b",
-      "size_bytes": 12099
+      "sha256": "b456787ca5780dd6a47cbc1020fa4089f2c48d379405f7906a9e2214bb7be430",
+      "size_bytes": 12098
     },
     {
       "path": "noo/badge.json",
