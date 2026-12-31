@@ -69,6 +69,7 @@ curl -X POST http://127.0.0.1:8765/api/device/attempt \
 
 ```bash
 python -m unittest discover -s tests -v
+python tests/smoke_api.py  # starts an isolated localhost server and checks the real HTTP lifecycle
 ```
 
 ## Что уже работает в прототипе

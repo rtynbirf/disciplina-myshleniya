@@ -62,7 +62,9 @@ jobs:
           done
           echo "::error::Не удалось опубликовать актуальную пломбу после 5 попыток"
           exit 1
-      - name: испытания (67)
+      - name: модульные испытания
         run: python -m unittest discover -s tests -v
+      - name: API smoke (реальный localhost HTTP lifecycle)
+        run: python tests/smoke_api.py
       - name: компиляция ядра
         run: python -m compileall -q thinking_engine
